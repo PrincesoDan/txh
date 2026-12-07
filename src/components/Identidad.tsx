@@ -1,4 +1,5 @@
-import { equipo, identidad } from '../content'
+import { Link } from 'react-router-dom'
+import { directorio, equipo, identidad } from '../content'
 import { Kicker, Section, SectionTitle } from './Section'
 
 export function Identidad() {
@@ -63,6 +64,12 @@ export function Identidad() {
             )
           })}
         </ul>
+        <Link
+          to={directorio.ruta}
+          className="text-amber hover:text-paper mt-12 inline-block text-xl transition-colors"
+        >
+          Conoce al directorio →
+        </Link>
       </div>
     </Section>
   )

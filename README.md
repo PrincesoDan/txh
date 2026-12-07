@@ -14,7 +14,7 @@ npm run build   # -> dist/
 
 ## Estructura
 
-Cuatro rutas, con `react-router-dom`:
+Cinco rutas, con `react-router-dom`:
 
 | Ruta                     | Página                              |
 | ------------------------ | ----------------------------------- |
@@ -22,6 +22,7 @@ Cuatro rutas, con `react-router-dom`:
 | `/centro-de-pensamiento` | Centro de Pensamiento               |
 | `/todoxdecir`            | El medio                            |
 | `/laboratorio`           | Laboratorio de Innovación y Acción  |
+| `/directorio`            | Directorio: bios completas del equipo |
 
 ```
 src/
@@ -33,6 +34,7 @@ src/
     CentroDePensamiento.tsx
     Todoxdecir.tsx
     Laboratorio.tsx
+    Directorio.tsx        Bios completas de `equipo`, con foto alternada
   components/
     Section.tsx           Wrapper de sección + <SectionTitle> + <Kicker>
     Nav.tsx               Barra fija con los 3 pilares + Únete

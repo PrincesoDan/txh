@@ -12,6 +12,8 @@ import {
   actividades,
   columnas,
   contacto,
+  directorio,
+  equipo,
   guia,
   hero,
   identidad,
@@ -110,6 +112,30 @@ const tituloInicio = `${marca.nombre} — Pensar, disputar y organizar`
 // las tarjetas de redes antes de cortar. El detalle va en el JSON-LD y en
 // `llms.txt`.
 const descInicio = `${marca.nombre} (${marca.sigla}): centro de pensamiento, medio de comunicación y laboratorio de acción territorial en Chile. Pensar, disputar y organizar.`
+
+const tituloDirectorio = `Directorio — ${marca.nombre}`
+const descDirectorio = `Directorio de ${marca.nombre}: ${equipo.map((e) => e.nombre).join(', ')}.`
+
+const metaDirectorio: MetaRuta = {
+  ruta: directorio.ruta,
+  titulo: tituloDirectorio,
+  descripcion: descDirectorio,
+  imagen: '/og/inicio.jpg',
+  imagenAlt: 'todoxhacer — Pensar, disputar y organizar. Sigamos haciendo política.',
+  jsonLd: grafo(
+    organizacion,
+    paginaWeb(directorio.ruta, tituloDirectorio, descDirectorio, ORG_ID),
+    migas(directorio.ruta, directorio.titulo),
+    ...equipo.map((e) => ({
+      '@type': 'Person',
+      name: e.nombre,
+      jobTitle: e.cargo,
+      description: e.bio[0],
+      image: absoluta(e.foto),
+      memberOf: { '@id': ORG_ID },
+    })),
+  ),
+}
 
 export const metasPorRuta: readonly MetaRuta[] = [
   {
@@ -221,6 +247,7 @@ export const metasPorRuta: readonly MetaRuta[] = [
       },
     ),
   },
+  metaDirectorio,
 ]
 
 /** Las rutas desconocidas caen al landing (ver `App.tsx`), así que usan su meta. */

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { cta, hrefSuscripcion, pilares } from '../content'
+import { cta, directorio, hrefSuscripcion, pilares } from '../content'
 
 export function Nav() {
   const [compacto, setCompacto] = useState(false)
@@ -38,6 +38,14 @@ export function Nav() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              to={directorio.ruta}
+              className="border-paper/25 text-paper hover:border-amber hover:text-amber border px-4 py-2 text-lg transition-colors"
+            >
+              {directorio.nav}
+            </Link>
+          </li>
         </ul>
 
         <a

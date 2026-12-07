@@ -162,6 +162,14 @@ export const equipo: readonly Integrante[] = [
   },
 ]
 
+/** Página `/directorio`: las bios completas de `equipo`. */
+export const directorio = {
+  ruta: '/directorio',
+  nav: 'Directorio',
+  titulo: 'Directorio',
+  bajada: 'Quienes fundamos y dirigimos todoxhacer.',
+} as const
+
 export const pilares: readonly Pilar[] = [
   {
     id: 'centro',

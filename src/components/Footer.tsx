@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { contacto, marca, pilares, redes } from '../content'
+import { contacto, directorio, marca, pilares, redes } from '../content'
 import { EnlaceRed } from './Instagram'
 
 export function Footer() {
@@ -25,6 +25,14 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                to={directorio.ruta}
+                className="text-paper/70 hover:text-amber text-lg transition-colors"
+              >
+                {directorio.nav}
+              </Link>
+            </li>
           </ul>
         </div>
 

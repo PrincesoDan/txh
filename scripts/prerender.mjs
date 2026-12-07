@@ -131,7 +131,7 @@ await writeFile(join(dist, 'robots.txt'), robots)
 
 const { marca, hero, porQueExistimos, identidad, pilares, principios, areas, incidencia } =
   contenido
-const { columnas, guia, actividades, seccionesMedio, contacto, redes, centroObjetivo, equipo } =
+const { columnas, guia, actividades, seccionesMedio, contacto, redes, centroObjetivo, equipo, directorio } =
   contenido
 
 const enlacesPilares = pilares
@@ -148,6 +148,7 @@ ${porQueExistimos.parrafos.join(' ')}
 
 - [Inicio](${SITE_URL}/): quiénes somos, equipo, misión, visión, principios y formas de incidencia.
 ${enlacesPilares}
+- [${directorio.titulo}](${absoluta(directorio.ruta)}): ${equipo.map((e) => `${e.nombre} (${e.cargo})`).join('; ')}.
 
 ## Recursos
 
@@ -179,7 +180,9 @@ ${porQueExistimos.remate}
 
 ${identidad.map((i) => `## ${i.etiqueta}\n\n${i.texto}`).join('\n\n')}
 
-## Equipo
+## Directorio
+
+URL: ${absoluta(directorio.ruta)}
 
 ${equipo.map((e) => `### ${e.nombre}\n\n${e.cargo}.\n\n${e.bio.join('\n\n')}`).join('\n\n')}
 
