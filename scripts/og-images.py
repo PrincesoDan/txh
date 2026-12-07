@@ -154,7 +154,7 @@ if __name__ == "__main__":
         AMBER,
         INK,
         ["CENTRO DE", "PENSAMIENTO"],
-        "Produce conocimiento aplicado y datos para disputar sentido.",
+        "Producimos conocimiento aplicado y datos para disputar sentido.",
         RED,
     )
     pilar(
@@ -163,7 +163,7 @@ if __name__ == "__main__":
         INK,
         PAPER,
         ["PORQUE TODAVÍA", "QUEDA TODO", "POR DECIR"],
-        "Medio de comunicación regional independiente, crítico y creativo.",
+        "Somos un medio de comunicación regional independiente, crítico y creativo.",
         RED,
     )
     pilar(
@@ -172,6 +172,6 @@ if __name__ == "__main__":
         INK,
         PAPER,
         ["LABORATORIO DE", "INNOVACIÓN Y ACCIÓN", "TERRITORIAL"],
-        "Experimenta, organiza y acompaña comunidades.",
+        "Experimentamos, organizamos y acompañamos comunidades.",
         AMBER,
     )

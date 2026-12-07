@@ -2,7 +2,7 @@
  * Fuente única de contenido de la landing.
  *
  * TODO el copy de este archivo proviene del material en `info/landing/`:
- *   - TodoxHacerPresentación.pdf  -> manifiesto, identidad, 3 patas, momentum
+ *   - TodoxHacerPresentación.pdf  -> manifiesto, identidad, 3 pilares, momentum
  *   - PPT CP Invitación.pptx      -> principios, áreas de trabajo, incidencia
  *   - TodoxDecirManual.pdf        -> secciones del medio, paleta, tagline
  *
@@ -85,7 +85,7 @@ export const hero = {
   destacado: 'Sigamos haciendo política.',
   bajada:
     'Pensamiento, medios y acción territorial: una nueva arquitectura para reconstruir incidencia, fortalecer el territorio y disputar el sentido común.',
-  ctaPrimario: 'Suscríbete',
+  ctaPrimario: 'Únete',
   ctaSecundario: 'Conoce el proyecto',
 } as const
 
@@ -93,7 +93,7 @@ export const porQueExistimos = {
   titulo: '¿Por qué existimos?',
   parrafos: [
     'La izquierda perdió el pulso del tiempo que habita. Se volvió reactiva, sin horizonte común ni imaginación política, abandonando el territorio y la disputa del sentido de las cosas.',
-    'TXH nace para recuperar ese suelo perdido: para producir pensamiento con raíz, narrativas que enfrenten al fascismo y acción colectiva transformadora.',
+    'Nacemos para recuperar ese suelo perdido: para producir pensamiento con raíz, narrativas que enfrenten al fascismo y acción colectiva transformadora.',
   ],
   remate: 'No creemos en la resignación.',
 } as const
@@ -115,13 +115,60 @@ export const identidad = [
   },
 ] as const
 
+export interface Integrante {
+  readonly nombre: string
+  /** Línea corta bajo el nombre. */
+  readonly cargo: string
+  /** El primer párrafo se ve siempre; el resto va tras "Leer más". */
+  readonly bio: readonly string[]
+  /** Retrato 4:5 en `public/equipo/`. */
+  readonly foto: string
+}
+
+/**
+ * Integrantes del equipo para "Quiénes somos". Las bios las envió el equipo de
+ * TXH (diciembre 2026) y van en tercera persona a propósito: es la única
+ * sección del sitio que no habla en primera persona.
+ */
+export const equipo: readonly Integrante[] = [
+  {
+    nombre: 'Liliana Ivania González Cortés',
+    cargo: 'Cofundadora y directora',
+    foto: '/equipo/liliana-gonzalez.jpg',
+    bio: [
+      'Cofundadora y directora de Todo por Hacer, egresada de Derecho de la Universidad de Antofagasta. Oriunda de Calama, ha desarrollado una trayectoria de activismo y trabajo territorial por los derechos de las mujeres, la igualdad de género y el acceso a la justicia, impulsando iniciativas de orientación jurídica gratuita, formación y participación ciudadana.',
+      'Su experiencia integra la articulación comunitaria e institucional, el diálogo intercultural y la gobernanza ambiental, con especial atención a las realidades del norte de Chile. Desde una perspectiva feminista y de derechos humanos, busca contribuir a que las personas y comunidades cuenten con información, herramientas y espacios para ejercer sus derechos e incidir en las decisiones que afectan sus vidas.',
+    ],
+  },
+  {
+    nombre: 'Sebastián Robertson',
+    cargo: 'Cofundador y director',
+    foto: '/equipo/sebastian-robertson.jpg',
+    bio: [
+      'Cofundador y director de Todo por Hacer, periodista de la Universidad Católica del Norte y estudiante de la Maestría en Relaciones Internacionales de FLACSO Argentina. Ha desarrollado una trayectoria profesional en el sector público, académico y en organizaciones de la sociedad civil, con especial énfasis en diversidad sexogenérica, inclusión social y participación ciudadana.',
+      'Su experiencia integra la comunicación política, la articulación público-privada, la incidencia en políticas públicas y la promoción de los derechos de personas LGBTIQA+. Ha impulsado iniciativas de formación y participación social, principalmente en el norte de Chile. Desde una perspectiva de derechos humanos y justicia social, busca contribuir al fortalecimiento de la sociedad civil, el pensamiento crítico y la construcción de comunidades inclusivas, democráticas y participativas.',
+    ],
+  },
+  {
+    nombre: 'Dr. Darío J. Espinoza Pizarro',
+    cargo: 'Cofundador · Doctor en Química',
+    foto: '/equipo/dario-espinoza.jpg',
+    bio: [
+      'El Dr. Darío Espinoza Pizarro es Doctor en Química por la Universidad de Chile, con formación en innovación docente por la Universidad de Barcelona y docencia universitaria por la Universidad Católica del Norte (UCN). Actualmente es académico del Departamento de Química de la UCN, donde se desempeña como Encargado Docente, desarrollando labores de docencia, investigación, gestión académica y vinculación con el medio.',
+      'Su trayectoria docente comprende la formación de estudiantes de pregrado y postgrado, incorporando metodologías activas y tecnologías educativas. Destaca su participación en el desarrollo de Laboquim UCN, un laboratorio de realidad virtual para la enseñanza de Química General, y su integración a la Unidad de Innovación Docente de las Ingenierías (UIDIN), orientada al fortalecimiento de la enseñanza universitaria.',
+      'En investigación, se especializa en química del estado sólido y materiales funcionales, luminiscentes y optoelectrónicos, con aplicaciones en energía solar. Ha participado en proyectos financiados por ANID, realizado estancias internacionales de investigación y publicado artículos en revistas científicas indexadas, contribuyendo además a la formación de investigadores de postgrado.',
+      'Su labor académica integra investigación científica, innovación educativa, gestión universitaria y divulgación científica, promoviendo la vinculación del conocimiento con las comunidades educativas y el desarrollo regional.',
+    ],
+  },
+]
+
 export const pilares: readonly Pilar[] = [
   {
     id: 'centro',
     nombre: 'Centro de Pensamiento',
-    bajada: 'Produce conocimiento aplicado y datos para disputar sentido.',
+    bajada: 'Producimos conocimiento aplicado y datos para disputar sentido.',
     descripcion:
-      'Espacio de investigación aplicada y producción de conocimiento con anclaje territorial. Provee evidencia rigurosa para disputar sentido en la conversación pública y orientar acción colectiva, articulando una red de investigadoras/es, organizaciones y aliadas/os.',
+      'Somos un espacio de investigación aplicada y producción de conocimiento con anclaje territorial. Proveemos evidencia rigurosa para disputar sentido en la conversación pública y orientar acción colectiva, articulando una red de investigadoras/es, organizaciones y aliadas/os.',
     rol: 'Generando análisis e investigación.',
     acento: 'ink',
     ruta: '/centro-de-pensamiento',
@@ -137,9 +184,9 @@ export const pilares: readonly Pilar[] = [
   {
     id: 'medio',
     nombre: 'todoxdecir',
-    bajada: 'Comunica con tono propio y genera narrativa territorial.',
+    bajada: 'Comunicamos con tono propio y generamos narrativa territorial.',
     descripcion:
-      'Medio de comunicación regional: un espacio independiente, crítico y creativo que se atreva a contar las historias de nuestra gente y nuestro territorio con la profundidad que merecen.',
+      'Somos un medio de comunicación regional: un espacio independiente, crítico y creativo que se atreve a contar las historias de nuestra gente y nuestro territorio con la profundidad que merecen.',
     rol: 'Construyendo narrativas que disputen sentido.',
     acento: 'red',
     ruta: '/todoxdecir',
@@ -154,9 +201,9 @@ export const pilares: readonly Pilar[] = [
   {
     id: 'lab',
     nombre: 'Laboratorio de Innovación y Acción Territorial',
-    bajada: 'Experimenta, organiza y acompaña comunidades.',
+    bajada: 'Experimentamos, organizamos y acompañamos comunidades.',
     descripcion:
-      'Diseño e implementación de herramientas de diagnóstico territorial, acompañamiento a procesos y a organizaciones que ya están haciendo trabajo en sus territorios.',
+      'Diseñamos e implementamos herramientas de diagnóstico territorial, y acompañamos procesos y organizaciones que ya están haciendo trabajo en sus territorios.',
     rol: 'Acompañando procesos y organizaciones territoriales.',
     acento: 'amber',
     ruta: '/laboratorio',
@@ -283,7 +330,7 @@ export const actividades: readonly Actividad[] = [
     titulo: '¡Dona un libro, abre un mundo!',
     bajada: 'Por una librería infantil y juvenil para La Chimba.',
     detalle:
-      'Una librería comunitaria donde niñas, niños y jóvenes accedan gratis a las lecturas obligatorias del liceo y a los libros que despierten su imaginación. Organiza el LIAT junto al Comité de Vivienda San Andrés.',
+      'Una librería comunitaria donde niñas, niños y jóvenes accedan gratis a las lecturas obligatorias del liceo y a los libros que despierten su imaginación. La organizamos desde el LIAT junto al Comité de Vivienda San Andrés.',
     imagen: '/actividades/dona-un-libro.jpg',
     alt: 'Afiche de la campaña ¡Dona un libro, abre un mundo! por una librería infantil y juvenil para La Chimba',
   },
@@ -366,7 +413,7 @@ export const cta = {
   bajada:
     'Tu mirada, compromiso y convicción son esenciales para lo que viene. Frente a la crisis democrática y el avance de proyectos excluyentes, apostamos a la producción de conocimiento crítico y al fortalecimiento de las luchas colectivas.',
   remate: 'Creemos en la imaginación política, en la investigación rigurosa y en la fuerza de la acción social.',
-  boton: 'Suscríbete',
+  boton: 'Únete',
 } as const
 
 export interface Red {
@@ -391,7 +438,7 @@ export const redes: readonly Red[] = [
  * inventarlos.
  */
 export const PENDIENTE = {
-  /** Formulario de Google al que apunta el CTA "Suscríbete". */
+  /** Formulario de Google al que apunta el CTA "Únete". */
   urlFormularioSuscripcion:
     'https://docs.google.com/forms/d/e/1FAIpQLSe_sGu87KXgdfB0FNMC_oE-ZvsTNoVRdk7PW3iiUwMDe0Tjhg/viewform',
   direccionOSede: null,
@@ -403,6 +450,6 @@ export const PENDIENTE = {
  */
 export const hrefSuscripcion: string =
   PENDIENTE.urlFormularioSuscripcion ??
-  `mailto:${contacto.email}?subject=${encodeURIComponent('Quiero suscribirme a TXH')}`
+  `mailto:${contacto.email}?subject=${encodeURIComponent('Quiero unirme a TXH')}`
 
 export const suscripcionEsProvisoria = PENDIENTE.urlFormularioSuscripcion === null

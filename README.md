@@ -1,7 +1,7 @@
 # Landing TXH — todoxhacer
 
 Propuesta de landing page para **TXH (todoxhacer)** como organización paraguas,
-mostrando sus tres patas: Centro de Pensamiento, todoxdecir (el medio) y
+mostrando sus tres pilares: Centro de Pensamiento, todoxdecir (el medio) y
 Laboratorio de Innovación y Acción Territorial.
 
 Stack: **Vite 8 + React 19 + TypeScript + Tailwind v4**.
@@ -35,13 +35,13 @@ src/
     Laboratorio.tsx
   components/
     Section.tsx           Wrapper de sección + <SectionTitle> + <Kicker>
-    Nav.tsx               Barra fija con los 3 pilares + Suscríbete
+    Nav.tsx               Barra fija con los 3 pilares + Únete
     Hero.tsx              "Pensar, disputar y organizar"
     PilarTiles.tsx        Los 3 tiles que derivan a las páginas de cada pilar
     PageHero.tsx          Cabecera común de las 3 páginas de pilar
     Manifiesto.tsx        ¿Por qué existimos?
-    Identidad.tsx         Misión / Visión / Objetivo general
-    Estructura.tsx        Las tres patas (tarjetas enlazadas)
+    Identidad.tsx         Quiénes somos: Misión / Visión / Objetivo + equipo
+    Estructura.tsx        Los tres pilares (tarjetas enlazadas)
     Medio.tsx             Secciones de todoxdecir (#DobleClic, etc.)
     Principios.tsx        Principios + áreas de trabajo
     Incidencia.tsx        Formas de acción e incidencia
@@ -51,7 +51,7 @@ src/
     Columnas.tsx          Columnas publicadas en CIPER
     GuiaDescarga.tsx      Descarga de la guía de incidencia
     Actividades.tsx       Afiches de actividades del Laboratorio
-    CtaFinal.tsx          Suscríbete + redes
+    CtaFinal.tsx          Únete + redes
     Footer.tsx
     Instagram.tsx         <EnlaceRed> con ícono SVG inline
 public/
@@ -60,6 +60,7 @@ public/
   docs/                   Guía de incidencia (PDF descargable)
   actividades/            Afiches de las actividades del Laboratorio
   columnas/               Portadas de los artículos publicados
+  equipo/                 Retratos del equipo (4:5, 600×750)
 ```
 
 ## Assets pesados
@@ -83,6 +84,13 @@ al bloque de color en vez de quedar rota.
 `dist/todoxdecir.html` en `/todoxdecir`, `www.todoxhacer.cl` redirige (301) a
 `todoxhacer.cl`, y cualquier otra ruta cae a `index.html`. Hay que agregar
 **los dos dominios** (con y sin www) al proyecto en Vercel.
+
+## Voz del sitio
+
+Pedido de la clienta (dic. 2026): todo el copy va en **primera persona plural**
+("producimos", "comunicamos"), salvo las bios del equipo en *Quiénes somos*,
+que van en tercera persona. Se habla de **pilares**, no de "patas". El CTA es
+**Únete**, no "Suscríbete" (sonaba a pago por un servicio).
 
 ## SEO, previews y LLMs
 
@@ -159,7 +167,7 @@ logo de _todoxhacer_ en versión oscura, no el de _todoxdecir_. Acá se copió c
 Están tipados en `PENDIENTE` al final de `src/content.ts` y se marcan de forma
 visible en la página, en vez de inventar datos:
 
-- `urlFormularioSuscripcion` — el formulario de Google al que apunta "Suscríbete".
+- `urlFormularioSuscripcion` — el formulario de Google al que apunta "Únete".
 - `direccionOSede`.
 
 **Feed de Instagram:** lo sirve LightWidget desde `cdn.lightwidget.com`. Ese
@@ -174,7 +182,7 @@ Centro, así que lo natural sería dejarlo solo en su página.
 Ya definidos: `contacto.email` (`contacto.todoxhacer@gmail.com`) y `redes`
 (Instagram `@todoxhacer.cl` y `@todoxdecir.cl`).
 
-## El CTA "Suscríbete"
+## El CTA "Únete"
 
 El destino es **uno solo** para toda la página: `hrefSuscripcion` en
 `src/content.ts`, usado por el botón del nav, el del hero y el del cierre.
@@ -186,7 +194,7 @@ el aviso se actualizan solos.
 
 ## Fuentes del contenido
 
-- `info/landing/TodoxHacerPresentación.pdf` — manifiesto, identidad, tres patas, momentum.
+- `info/landing/TodoxHacerPresentación.pdf` — manifiesto, identidad, tres pilares, momentum.
 - `info/landing/PPT CP Invitación.pptx` — principios, áreas de trabajo, formas de incidencia.
 - `info/landing/TodoxDecirManual.pdf` — paleta, tipografías, secciones del medio, tagline.
 - `info/columnas/*.docx` — títulos y autoría reales de las dos columnas de CIPER.
