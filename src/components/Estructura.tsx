@@ -18,7 +18,7 @@ export function Estructura() {
     <Section id="estructura" width="wide" className="paper-grain bg-paper">
       <Kicker className="text-red">Qué estamos construyendo</Kicker>
       <SectionTitle>
-        Una <span className="text-red">arquitectura</span> de tres patas
+        Una <span className="text-red">arquitectura</span> de tres pilares
       </SectionTitle>
       <p className="text-ink/70 mt-6 max-w-2xl text-xl leading-snug sm:text-2xl">
         {objetivoGeneral.texto}

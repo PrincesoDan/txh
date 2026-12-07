@@ -8,7 +8,7 @@ export function Principios() {
         <div>
           <Kicker className="text-red">Nuestros principios</Kicker>
           <SectionTitle>
-            Con qué <span className="text-red">no</span> transamos
+            Qué nos <span className="text-red">inspira</span>
           </SectionTitle>
 
           <ul className="mt-9 flex flex-wrap gap-3">
