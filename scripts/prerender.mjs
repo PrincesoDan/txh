@@ -148,7 +148,7 @@ ${porQueExistimos.parrafos.join(' ')}
 
 - [Inicio](${SITE_URL}/): quiénes somos, equipo, misión, visión, principios y formas de incidencia.
 ${enlacesPilares}
-- [${directorio.titulo}](${absoluta(directorio.ruta)}): ${equipo.map((e) => `${e.nombre} (${e.cargo})`).join('; ')}.
+- [${directorio.titulo}](${absoluta(directorio.ruta)}): ${equipo.map((e) => `${e.nombre} (${[e.cargo, e.detalle].filter(Boolean).join(', ')})`).join('; ')}.
 
 ## Recursos
 
@@ -184,7 +184,7 @@ ${identidad.map((i) => `## ${i.etiqueta}\n\n${i.texto}`).join('\n\n')}
 
 URL: ${absoluta(directorio.ruta)}
 
-${equipo.map((e) => `### ${e.nombre}\n\n${e.cargo}.\n\n${e.bio.join('\n\n')}`).join('\n\n')}
+${equipo.map((e) => `### ${e.nombre}\n\n${[e.cargo, e.detalle].filter(Boolean).join('. ')}.\n\n${e.bio.join('\n\n')}`).join('\n\n')}
 
 ## Estructura: las tres áreas
 

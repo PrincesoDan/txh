@@ -34,7 +34,7 @@ src/
     CentroDePensamiento.tsx
     Todoxdecir.tsx
     Laboratorio.tsx
-    Directorio.tsx        Bios completas de `equipo`, con foto alternada
+    Directorio.tsx        Bios completas de `equipo` (Darío primero), foto alternada
   components/
     Section.tsx           Wrapper de sección + <SectionTitle> + <Kicker>
     Nav.tsx               Barra fija con los 3 pilares + Únete
@@ -42,7 +42,7 @@ src/
     PilarTiles.tsx        Los 3 tiles que derivan a las páginas de cada pilar
     PageHero.tsx          Cabecera común de las 3 páginas de pilar
     Manifiesto.tsx        ¿Por qué existimos?
-    Identidad.tsx         Quiénes somos: Misión / Visión / Objetivo + equipo
+    Identidad.tsx         Quiénes somos: Misión / Visión / Objetivo + botón al directorio
     Estructura.tsx        Los tres pilares (tarjetas enlazadas)
     Medio.tsx             Secciones de todoxdecir (#DobleClic, etc.)
     Principios.tsx        Principios + áreas de trabajo
