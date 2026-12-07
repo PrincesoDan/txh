@@ -117,20 +117,35 @@ export const identidad = [
 
 export interface Integrante {
   readonly nombre: string
-  /** Línea corta bajo el nombre. */
+  /** Cargo principal: va destacado. */
   readonly cargo: string
-  /** El primer párrafo se ve siempre; el resto va tras "Leer más". */
+  /** Línea secundaria bajo el cargo. */
+  readonly detalle?: string
+  /** Bio completa, por párrafos. Se muestra en `/directorio`. */
   readonly bio: readonly string[]
   /** Retrato 4:5 en `public/equipo/`. */
   readonly foto: string
 }
 
 /**
- * Integrantes del equipo para "Quiénes somos". Las bios las envió el equipo de
- * TXH (diciembre 2026) y van en tercera persona a propósito: es la única
- * sección del sitio que no habla en primera persona.
+ * Directorio de TXH, en el orden en que se muestra. Darío va primero: como
+ * director ejecutivo es la cara más visible del proyecto (pedido de la clienta,
+ * dic. 2026). Las bios las envió el equipo y van en tercera persona a
+ * propósito: es la única parte del sitio que no habla en primera persona.
  */
 export const equipo: readonly Integrante[] = [
+  {
+    nombre: 'Dr. Darío J. Espinoza Pizarro',
+    cargo: 'Director ejecutivo',
+    detalle: 'Cofundador · Doctor en Química',
+    foto: '/equipo/dario-espinoza.jpg',
+    bio: [
+      'El Dr. Darío Espinoza Pizarro es Doctor en Química por la Universidad de Chile, con formación en innovación docente por la Universidad de Barcelona y docencia universitaria por la Universidad Católica del Norte (UCN). Actualmente es académico del Departamento de Química de la UCN, donde se desempeña como Encargado Docente, desarrollando labores de docencia, investigación, gestión académica y vinculación con el medio.',
+      'Su trayectoria docente comprende la formación de estudiantes de pregrado y postgrado, incorporando metodologías activas y tecnologías educativas. Destaca su participación en el desarrollo de Laboquim UCN, un laboratorio de realidad virtual para la enseñanza de Química General, y su integración a la Unidad de Innovación Docente de las Ingenierías (UIDIN), orientada al fortalecimiento de la enseñanza universitaria.',
+      'En investigación, se especializa en química del estado sólido y materiales funcionales, luminiscentes y optoelectrónicos, con aplicaciones en energía solar. Ha participado en proyectos financiados por ANID, realizado estancias internacionales de investigación y publicado artículos en revistas científicas indexadas, contribuyendo además a la formación de investigadores de postgrado.',
+      'Su labor académica integra investigación científica, innovación educativa, gestión universitaria y divulgación científica, promoviendo la vinculación del conocimiento con las comunidades educativas y el desarrollo regional.',
+    ],
+  },
   {
     nombre: 'Liliana Ivania González Cortés',
     cargo: 'Cofundadora y directora',
@@ -147,17 +162,6 @@ export const equipo: readonly Integrante[] = [
     bio: [
       'Cofundador y director de Todo por Hacer, periodista de la Universidad Católica del Norte y estudiante de la Maestría en Relaciones Internacionales de FLACSO Argentina. Ha desarrollado una trayectoria profesional en el sector público, académico y en organizaciones de la sociedad civil, con especial énfasis en diversidad sexogenérica, inclusión social y participación ciudadana.',
       'Su experiencia integra la comunicación política, la articulación público-privada, la incidencia en políticas públicas y la promoción de los derechos de personas LGBTIQA+. Ha impulsado iniciativas de formación y participación social, principalmente en el norte de Chile. Desde una perspectiva de derechos humanos y justicia social, busca contribuir al fortalecimiento de la sociedad civil, el pensamiento crítico y la construcción de comunidades inclusivas, democráticas y participativas.',
-    ],
-  },
-  {
-    nombre: 'Dr. Darío J. Espinoza Pizarro',
-    cargo: 'Cofundador · Doctor en Química',
-    foto: '/equipo/dario-espinoza.jpg',
-    bio: [
-      'El Dr. Darío Espinoza Pizarro es Doctor en Química por la Universidad de Chile, con formación en innovación docente por la Universidad de Barcelona y docencia universitaria por la Universidad Católica del Norte (UCN). Actualmente es académico del Departamento de Química de la UCN, donde se desempeña como Encargado Docente, desarrollando labores de docencia, investigación, gestión académica y vinculación con el medio.',
-      'Su trayectoria docente comprende la formación de estudiantes de pregrado y postgrado, incorporando metodologías activas y tecnologías educativas. Destaca su participación en el desarrollo de Laboquim UCN, un laboratorio de realidad virtual para la enseñanza de Química General, y su integración a la Unidad de Innovación Docente de las Ingenierías (UIDIN), orientada al fortalecimiento de la enseñanza universitaria.',
-      'En investigación, se especializa en química del estado sólido y materiales funcionales, luminiscentes y optoelectrónicos, con aplicaciones en energía solar. Ha participado en proyectos financiados por ANID, realizado estancias internacionales de investigación y publicado artículos en revistas científicas indexadas, contribuyendo además a la formación de investigadores de postgrado.',
-      'Su labor académica integra investigación científica, innovación educativa, gestión universitaria y divulgación científica, promoviendo la vinculación del conocimiento con las comunidades educativas y el desarrollo regional.',
     ],
   },
 ]

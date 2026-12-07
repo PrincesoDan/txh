@@ -4,8 +4,7 @@ import { Kicker } from '../components/Section'
 import { directorio, equipo } from '../content'
 
 /**
- * Página del directorio: las mismas personas de "Quiénes somos" en el landing,
- * pero con la bio completa a la vista (allá va recortada tras "Leer más").
+ * Página del directorio. En el landing, "Quiénes somos" solo enlaza acá.
  */
 export function Directorio() {
   return (
@@ -48,8 +47,13 @@ export function Directorio() {
                 className={`aspect-[4/5] w-full object-cover ${i % 2 === 1 ? 'md:order-2' : ''}`}
               />
               <div>
-                <Kicker className="text-red">{persona.cargo}</Kicker>
                 <h2 className="font-display text-3xl leading-tight sm:text-5xl">{persona.nombre}</h2>
+                <p className="mt-4">
+                  <span className="bg-red text-paper px-3 py-1 text-xl sm:text-2xl">{persona.cargo}</span>
+                </p>
+                {persona.detalle ? (
+                  <Kicker className="text-ink/60 mt-4 mb-0">{persona.detalle}</Kicker>
+                ) : null}
                 {persona.bio.map((parrafo) => (
                   <p key={parrafo.slice(0, 32)} className="text-ink/80 mt-5 text-lg leading-snug sm:text-xl">
                     {parrafo}
